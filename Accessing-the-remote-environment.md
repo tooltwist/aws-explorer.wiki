@@ -16,4 +16,4 @@ It's a hell of a lot of trouble to go from your desktop machine, logging in mult
 
 To get around this hassle, we use a feature of the SSH protocol called [tunneling](https://en.wikipedia.org/wiki/Tunneling_protocol). By using multiple IP tunnels we can run an ssh command on our local machine and jump right through to one of the ECS host machines. We can similarly run a command on our local machine that invisibly passes through the jumpbox, the ECS host, and into the Mysql CLI on the remote database.
 
-These commands are too complicated to work out each time, but with `aws-explorer` you just need to cut and paste them.
+These commands are too complicated to work out each time, but with `aws-explorer` you just need to cut and paste them. Set your AWS_PROFILE environment variable and run the command above, then follow the prompts.
