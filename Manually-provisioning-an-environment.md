@@ -3,6 +3,13 @@ Are you sure you need a new environment? At Tooltwist we rarely set up up new en
 
 Ideally you will have an environment for your various phases - Continuous Build (CI/CD), ... UAT... through to staging and production. You can then run multiple projects in each of these environments.
 
+# What we'll be Creating
+An environment is an Amazon ECS Cluster running inside a Virtual Private Cloud, compartmentalised into separate sub nets and security groups across multiple availability zones. The ECS Hosts and the services they run are not exposed to the public Internet, and can only be accessed via one of jump boxes this environment sets up. For extra security, the jump boxes should be shut down when not in use.
+
+The environment does not provide a database by default, but it does provision the subnets and a security group for any databases (e.g.g Aurora) or caches (e.g. REDIS) you will later add to the environment. In a non-production environment you will typically add one database instance, with internal databases assigned for each project you deploy in the environment.
+
+--- diagram goes here ---
+
 
 # Before you start
 Before you can begin, you will need to choose a name for your environment (not too long!) and also take note of the ***prefix*** you will use. For a quick discussion on prefixes see the [[Prerequisites]] page.
