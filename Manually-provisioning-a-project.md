@@ -13,7 +13,7 @@ The second operation is setting up a build pipeline to build those Docker images
 
 In this section we set up the service, and in [[Provisioning a Build Pipeline]] we set up the build pipeline.
 
-<img src="https://user-images.githubusercontent.com/848697/79913945-00489780-8457-11ea-955d-56b0a08426d9.png" width="70%" height="70%">
+![docker-promoting-50](https://user-images.githubusercontent.com/848697/79914553-173bb980-8458-11ea-840e-55607a00b808.png)
 
 
 # Before you start
@@ -35,11 +35,32 @@ After filling in the fields as described below, skip through the remaining pages
 In values for environment `EEEEEE` and prefix `PPP` _must_ be the same as when the environment was created.
 
 
-# Step One - Create an ECR Repository
-Amazon ECR (Elastic Container Repository) is a repository for your Docker images.
+# Step One - Create an ECR Repository (first time only!)
+As discussed above, Amazon ECR (Elastic Container Repository) is a repository for your Docker images.
+
+There will be **one** ECR repository for each project, irrespective of how many environments you deploy it to. The name of the repository should be the name of the project's repository in Github with a hyphen to replace the slash. For example, for `tooltwist/acme` you would create an ECR repository named `tooltwist-acme`.
+
+If you already have an ECR repository for the project, go to step 2 now.
 
 
-# Step One - Create the Load balancer
+### Template
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/21.project-ecr-image-repo.cf`
+
+### Fields
+
+|Field|Description|
+|-----|-----------|
+| Stack Name | ecr-repositoryname  (e.g. 'ecr-tooltwist-acme') |
+| Docker image repository | Repository name (e.g. tooltwist-acme) |
+
+Once the repository is created, go to your [ECR Dashboard](https://ap-southeast-1.console.aws.amazon.com/ecr/repositories?region=ap-southeast-1), select the new repository and press the _View push commands_ button.
+
+Before proceeding to Step 2, have the development team use these instructions to push an initial Docker image for their application to the repository. Have them tag this image as ***initial*** (not latest, as in the instructions).
+
+In the future we will use a build pipeline to create the Docker images for this project, but to get the first deployment working we need to 'seed' the ECR repository with an initial version. (It's a "chicken or egg came first" sort of problem).
+
+
+# Step Two - Create the Load balancer
 
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/11.env-network.cf`
