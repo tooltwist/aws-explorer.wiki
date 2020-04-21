@@ -78,7 +78,7 @@ In the descriptions below the environment `EEEEEE` and prefix `PPP` _must_ be th
 
 ### What this creates
 
-2x EC2 instances to act as jump boxes, in one of the availability zones, in the public subnets.
+2x EC2 instances for jump boxes, in the public subnets, in each of the availability zones.
 
 
 # Step Three - Provision the ECS Cluster.
