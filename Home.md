@@ -2,7 +2,9 @@ Welcome to the aws-explorer wiki!
 
 [[Exploring / Visualizing]]  
 
-[[Provisioning]]  
+[[Provisioning Manually]]  
+
+[[Provisioning with aws-explorer]]  
 
 [[Accessing]]  
 
