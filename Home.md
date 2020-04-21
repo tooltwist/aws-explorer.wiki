@@ -19,6 +19,7 @@ Using aws-explorer:
 Using AWS CloudFormation:  
 - [[Manually provisioning an environment]]  
 - [[Manually provisioning a project]]  
+- [[Give a project a configuration]]  
 - [[Manually provisioning a build pipeline]]  
 
 
