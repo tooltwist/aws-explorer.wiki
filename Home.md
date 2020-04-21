@@ -5,15 +5,19 @@
 
 #### Instructions for Operations / DevOps people
 
-Using aws-explorer:
+Using aws-explorer:  
+
+- [[Provisioning an Environment]]
+
+- [[Provisioning a Project]]
+
+- [[Provisioning a Build Pipeline]]
 
 
 Provisioning manually:  
 - [[Manually provisioning an environment]]  
 - [[Manually provisioning a project]]  
-
-
-- [[Provisioning Manually]]  
+- [[Manually provisioning a build pipeline]]  
 
 - [[Provisioning using aws-explorer]]  
 
