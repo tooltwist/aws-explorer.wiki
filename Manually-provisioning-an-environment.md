@@ -15,14 +15,16 @@ Go though the following steps. For each you will need to go to your [Cloudformat
 
 After filling in the fields as described below, skip through the remaining pages, where no input is required unless specifically mentioned.
 
+
+In the descriptions below the environment `EEEEEE` and prefix `PPP` _must_ be the same in every step.
+
+
 # Step One - Provision the Network
 
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/11.env-network.cf`
 
 ### Fields
-
-`EEEEEE` is the environment name and `PPP` is the prefix described above.
 
 |Field|Description|
 |-----|-----------|
@@ -36,18 +38,16 @@ After filling in the fields as described below, skip through the remaining pages
 
 1x Virtual Private Cloud (VPC)  
 1x Internet Gateway  
-2x Public subnets <sup>\*</sup>  
-2x Private subnets <sup>\*</sup>  
-2x NAT Gateways <sup>\*</sup>  
-2x Route tables  
+2x Public subnets (One in each availability zone)  
+2x Private subnets (One in each availability zone)  
+2x NAT Gateways (One in each availability zone)  
+2x Route tables (One public, one private)  
 1x Load balancer security group  
 1x Application security group  
 1x Database security group  
 1x Database Subnet  
 1x Cache subnet (e.g. REDIS)  
 
-
-\* = One in each availability zone
 
 
 
@@ -59,8 +59,6 @@ After filling in the fields as described below, skip through the remaining pages
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/12.env-jumpboxes.cf`
 
 ### Fields
-
-Note: The environment `EEEEEE` and prefix `PPP` _must_ be the same as entered in step #1.
 
 |Field|Description|
 |-----|-----------|
@@ -82,8 +80,6 @@ This step can be started before step2 finishes.
 
 ### Fields
 
-Note: The environment `EEEEEE` and prefix `PPP` _must_ be the same as entered in step #1.
-
 |Field|Description|
 |-----|-----------|
 | Stack Name | EEEEEE-cluster  (e.g. 'dev-cluster') |
@@ -100,7 +96,8 @@ Note: The environment `EEEEEE` and prefix `PPP` _must_ be the same as entered in
 1x Launch Configuration  
 
 
-
+### What next?
+Now you can [[Deploy a Project]]
 
 
 
