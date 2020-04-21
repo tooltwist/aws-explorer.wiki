@@ -28,5 +28,5 @@ Using AWS CloudFormation:
 - [[Preparing a Project for Deployment]]
 
 ## Accessing Application environments and Databases
-- [[Accessing]]  
+- [[Accessing the remote environment]]  
 
