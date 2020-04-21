@@ -1,12 +1,19 @@
 ## The Explorer
-[[Exploring / Visualizing]]  
+- [[Exploring / Visualizing]]  
 
-## Provisioning
+## Provisioning Environments and Projects
 
-[[Provisioning Manually]]  
+#### Instructions for Operations / DevOps people:
 
-[[Provisioning using aws-explorer]]  
+- [[Provisioning Manually]]  
+
+- [[Provisioning using aws-explorer]]  
+
+
+#### Instructions for Application developers:
+
+- [[Preparing a Project for Deployment]]
 
 ## Accessing Application environments and Databases
-[[Accessing]]  
+- [[Accessing]]  
 
