@@ -96,8 +96,8 @@ This step can be started before step2 finishes.
 1x Launch Configuration  
 
 
-### What next?
-Now you can [[Deploy a Project|Provisioning a Project]]
+## What next?
+Now you can [[Provision a Project|Provisioning a Project]] into your new environment.
 
 
 
