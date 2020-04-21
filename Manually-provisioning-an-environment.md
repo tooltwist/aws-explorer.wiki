@@ -15,7 +15,7 @@ Go though the following steps. For each you will need to go to your [Cloudformat
 
 After filling in the fields as described below, skip through the remaining pages, where no input is required unless specifically mentioned.
 
-## Step One - Provision the Network
+# Step One - Provision the Network
 
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/11.env-network.cf`
@@ -26,7 +26,7 @@ After filling in the fields as described below, skip through the remaining pages
 
 |Field|Description|
 |-----|-----------|
-| Stack Name | EEEEEE-vpx  (e.g. 'dev-vpx') |
+| Stack Name | EEEEEE-vpc  (e.g. 'dev-vpc') |
 | Contact Email | Who to call if there is a problem |
 | Cost Code | This can be used to identify resources for billing purposes |
 | Environment Name | EEEEEE |
@@ -49,10 +49,55 @@ After filling in the fields as described below, skip through the remaining pages
 
 \* = One in each availability zone
 
-## Step Two - Provision the Jump Boxes
 
 
-## Step Three - Provision the ECS Cluster.
+
+
+# Step Two - Provision the Jump Boxes
+
+### Template
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/12.env-jumpboxes.cf`
+
+### Fields
+
+Note: The environment `EEEEEE` and prefix `PPP` _must_ be the same as entered in step #1.
+
+|Field|Description|
+|-----|-----------|
+| Stack Name | EEEEEE-jumpboxes  (e.g. 'dev-jumpboxes') |
+| Environment Name | EEEEEE |
+| Instance Type | Choose an EC2 size appropriate for a jump box (t2.nano) |
+| Prefix | PPP- (e.g. 'v1-')|
+
+### What this creates
+
+2x EC2 instances to act as jump boxes, in one of the availability zones, in the public subnets.
+
+
+# Step Three - Provision the ECS Cluster.
+This step can be started before step2 finishes.
+
+### Template
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/13.env-ecs-cluster.cf`
+
+### Fields
+
+Note: The environment `EEEEEE` and prefix `PPP` _must_ be the same as entered in step #1.
+
+|Field|Description|
+|-----|-----------|
+| Stack Name | EEEEEE-cluster  (e.g. 'dev-cluster') |
+| Cluster size | How many EC2 instances do you want in the cluster? If unsure start with 1 |
+| Environment Name | EEEEEE |
+| Instance Type | Choose an EC2 size appropriate for the environment's purpose |
+| Prefix | PPP- (e.g. 'v1-')|
+
+### What this creates
+
+1x Role definition for the ECS services.  
+1x ECS Cluster  
+1x Autoscaling group  
+1x Launch Configuration  
 
 
 
