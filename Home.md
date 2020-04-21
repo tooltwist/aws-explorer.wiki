@@ -3,7 +3,15 @@
 
 ## Provisioning Environments and Projects
 
-#### Instructions for Operations / DevOps people:
+#### Instructions for Operations / DevOps people
+
+Using aws-explorer:
+
+
+Provisioning manually:  
+- [[Manually provisioning an environment]]  
+- [[Manually provisioning a project]]  
+
 
 - [[Provisioning Manually]]  
 
