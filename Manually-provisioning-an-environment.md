@@ -14,6 +14,8 @@ The environment does not provide a database by default, but it does provision th
 # Before you start
 Before you can begin, you will need to choose a name for your environment (not too long!) and also take note of the ***prefix*** you will use. For a quick discussion on prefixes see the [[Prerequisites]] page.
 
+One last word... do you know that [[aws-explorer|Provisioning using aws-explorer]] can make provisioning easier?
+
 # Provisioning
 
 There are three stages of provisioning an environment, each utilising it's own Cloudformation template. These three steps could be combined into a single Cloudformation template, but are kept separate to make it easy to customise a particular aspect of the set up. Feel free to download and modify these templates to create your own customisation. Typical tweaks involve adjustments to use Fargate and Kubernetes.
