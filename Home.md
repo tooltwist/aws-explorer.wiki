@@ -4,7 +4,7 @@ Welcome to the aws-explorer wiki!
 
 [[Provisioning Manually]]  
 
-[[Provisioning with aws-explorer]]  
+[[Provisioning using aws-explorer]]  
 
 [[Accessing]]  
 
