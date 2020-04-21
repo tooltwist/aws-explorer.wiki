@@ -63,84 +63,63 @@ In the future we will use a build pipeline to create the Docker images for this 
 # Step Two - Create the Load balancer
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/11.env-network.cf`
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/31.app-loadbalancer.cf`
 
 ### Fields
 
 |Field|Description|
 |-----|-----------|
-| Stack Name | EEEEEE-vpc  (e.g. 'dev-vpc') |
-| Contact Email | Who to call if there is a problem |
+| Stack Name | EEEEEE-AAAAA-loadbalancer  (e.g. 'dev-acme-loadbalancer') |
+| Application Name | AAAAA (e.g. acme) |
 | Cost Code | This can be used to identify resources for billing purposes |
-| Environment Name | EEEEEE |
+| Environment Name | EEEEEE|
+| Healthcheck path | (e.g. /api/healthcheck) |
 | Prefix | PPP- (e.g. 'v1-')|
 
 ### What this creates
 
-1x Virtual Private Cloud (VPC)  
-1x Internet Gateway  
-2x Public subnets (One in each availability zone)  
-2x Private subnets (One in each availability zone)  
-2x NAT Gateways (One in each availability zone)  
-2x Route tables (One public, one private)  
-1x Load balancer security group  
-1x Application security group  
-1x Database security group  
-1x Database Subnet  
-1x Cache subnet (e.g. REDIS)  
+1x Cloudwatch log group  
+1x Secrets Manager secret  
+1x Application Load Balancer (ALB)  
+1x Load Balancer Listener  
+1x Listener Rul  
+1x Target Group  
 
 
 
 
 
 
-# Step Two - Provision the Jump Boxes
+# Step Three - Provision the ECS Service
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/12.env-jumpboxes.cf`
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/32.app-ecs-service.cf`
 
 ### Fields
 
 |Field|Description|
 |-----|-----------|
-| Stack Name | EEEEEE-jumpboxes  (e.g. 'dev-jumpboxes') |
-| Environment Name | EEEEEE |
-| Instance Type | t2.nano (It's only a jumpbox) |
+| Stack Name | EEEEEE-AAAAAA-service  (e.g. 'dev-acme-service') |
 | Prefix | PPP- (e.g. 'v1-')|
+| Environment Name | EEEEEE |
+| Application Name | AAAAAA (e.g. acme) |
+| DockerImageRepository | our ECR repo (e.g. tooltwist-acme) |
+| Version | Our initial seed version ('initial') |
+| Desired count | start with 1 |
+| Memory | 256 for NodeJS, more for Java |
+| Port | Ask the development team (usually 3000 or 4000) |
+
+Select _I acknowledge that AWS CloudFormation might create IAM resources._ on the final page and press _Create Stack_.
 
 ### What this creates
 
-2x EC2 instances for jump boxes, in the public subnets, in each of the availability zones.
-
-
-# Step Three - Provision the ECS Cluster.
-This step can be started before step2 finishes.
-
-### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/13.env-ecs-cluster.cf`
-
-### Fields
-
-|Field|Description|
-|-----|-----------|
-| Stack Name | EEEEEE-cluster  (e.g. 'dev-cluster') |
-| Cluster size | How many EC2 instances do you want in the cluster? If unsure start with 1 |
-| Environment Name | EEEEEE |
-| Instance Type | Choose an EC2 size appropriate for the environment's purpose |
-| Prefix | PPP- (e.g. 'v1-')|
-
-On the final page, select _I acknowledge that AWS CloudFormation might create IAM resources_ and create the stack.
-
-### What this creates
-
-1x Role definition for the ECS services.  
-1x ECS Cluster  
-1x Autoscaling group  
-1x Launch Configuration  
+1x ECS Service Role  
+1x ECS Service  
+1x ECS Task Definition  
 
 
 ## What next?
-Now you can [[Provision a Project|Provisioning a Project]] into your new environment.
+To create new Docker images automatically, you'll need to create a [[provision a buid pipeline|Manually provisioning a build pipeline]].
 
 
 
