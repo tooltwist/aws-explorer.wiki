@@ -64,7 +64,7 @@ In the descriptions below the environment `EEEEEE` and prefix `PPP` _must_ be th
 |-----|-----------|
 | Stack Name | EEEEEE-jumpboxes  (e.g. 'dev-jumpboxes') |
 | Environment Name | EEEEEE |
-| Instance Type | Choose an EC2 size appropriate for a jump box (t2.nano) |
+| Instance Type | t2.nano (It's only a jumpbox) |
 | Prefix | PPP- (e.g. 'v1-')|
 
 ### What this creates
@@ -87,6 +87,8 @@ This step can be started before step2 finishes.
 | Environment Name | EEEEEE |
 | Instance Type | Choose an EC2 size appropriate for the environment's purpose |
 | Prefix | PPP- (e.g. 'v1-')|
+
+On the final page, select _I acknowledge that AWS CloudFormation might create IAM resources_ and create the stack.
 
 ### What this creates
 
