@@ -5,15 +5,7 @@ Ideally you will have an environment for your various phases - Continuous Build 
 
 
 ### Before you start
-1. Have the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) installed on your machine.
-2. Have `~/.aws/credentials` set up to allow access to your AWS account.
-3. Be logged in to your [AWS Management Console](https://ap-southeast-1.console.aws.amazon.com/console/home).
-4. Set an environment variable to access to AWS account you will be using:
-
-```
-export AWS_PROFILE=twisttest_phil
-```
-
+There are a few [[Prerequisites]] required before yoiu start.
 
 ### Provisioning the Environment
 
