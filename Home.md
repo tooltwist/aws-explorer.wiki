@@ -3,7 +3,7 @@
 
 ## Provisioning Environments and Projects
 
-#### Instructions for Operations / DevOps people
+### Instructions for Operations / DevOps people
 
 Using aws-explorer:  
 
@@ -13,16 +13,16 @@ Using aws-explorer:
 
 - [[Provisioning a Build Pipeline]]
 
+- [[Provisioning a Database]]  
 
-Provisioning manually:  
+
+Using AWS CloudFormation:  
 - [[Manually provisioning an environment]]  
 - [[Manually provisioning a project]]  
 - [[Manually provisioning a build pipeline]]  
 
-- [[Provisioning using aws-explorer]]  
 
-
-#### Instructions for Application developers:
+### Instructions for Application developers:
 
 - [[Preparing a Project for Deployment]]
 
