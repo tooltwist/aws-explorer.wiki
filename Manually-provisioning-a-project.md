@@ -118,9 +118,9 @@ Select _I acknowledge that AWS CloudFormation might create IAM resources._ on th
 1x ECS Task Definition  
 
 
-## What next?
-To create new Docker images automatically, you'll need to create a [[provision a buid pipeline|Manually provisioning a build pipeline]].
 
+## What next?
+Your project will now be trying to start, but without a configuration it is probably failing it's healthchecks and continually restarting. You will need to [[give the project a configuration|Give a project a configuration]].
 
 
 
