@@ -1,9 +1,4 @@
 
-
-
-
-
-
 # Prerequisites
 
 By the time you come here, you should have [[provisioned an environment|Provisioning an Environment]] and [[provisioned a project|Provisioning a Project]] to run in that environment. You will also have created an ECR repository for storing the project's Docker images.
@@ -68,7 +63,10 @@ Select _I acknowledge that AWS CloudFormation might create IAM resources_ on the
 
 
 
+# Variations
+**Pipeline Only**: If you want the build pipeline but you do not want to automatically deploy the Docker images it creates, you can delete the Deploy step of the pipeline.
 
+**Not-Github**: If you want to use a non-Github source code repository, that is supported by AWS, you can do that by modifying the _Source_ step of the Code Pipeline. Use the instructions for _Source step fails_ below as a guide, but modify according to your repository type.
 
 # What next?
 Your build pipeline will now run, and you can watch it's progress at your [AWS CodePipeline Console](https://ap-southeast-1.console.aws.amazon.com/codesuite/codepipeline/pipelines?region=ap-southeast-1).
