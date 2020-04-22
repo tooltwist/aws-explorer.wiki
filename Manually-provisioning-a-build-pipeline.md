@@ -73,7 +73,7 @@ Select _I acknowledge that AWS CloudFormation might create IAM resources_ on the
 # What next?
 Your build pipeline will now run, and you can watch it's progress at your [AWS CodePipeline Console](https://ap-southeast-1.console.aws.amazon.com/codesuite/codepipeline/pipelines?region=ap-southeast-1).
 
-## Common Problems
+# Common Problems
 
 #### Source step fails
 
@@ -89,6 +89,9 @@ It's common to get the source repository details wrong when provisioning the pip
 #### Build step fails
 
 This indicates a problem building the Docker image using the project's Dockerfile. If you press on _Details_ and then the _Link to execution details_, you will see the logfile output of the build. Take note of where the build goes wrong - you may need the development team to [[check the Dockerfile|Preparing a Project for Deployment]].
+
+<img src="https://user-images.githubusercontent.com/848697/80007286-a3052280-84f8-11ea-8460-d82537706a1f.png" height="220px">
+
 
 #### Deploy step fails
 
