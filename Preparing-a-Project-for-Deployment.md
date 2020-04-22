@@ -60,7 +60,7 @@ The advantage of this approach is that the application can specify default value
 In ***Template mode*** juice-client provides a CLI utility to create your configuration file from a template.
 
 ```bash
-node node_modules/\@tooltwist/juice-client/bin/juice-cli.js install template-file config-file
+$ node node_modules/\@tooltwist/juice-client/bin/juice-cli.js install template-file config-file
 ```
 
 In your template you specify where values need to be inserted, and they are brought in from the location specified by JUICE_CONFIG.
