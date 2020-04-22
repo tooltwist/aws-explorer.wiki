@@ -1,3 +1,104 @@
 
 
-https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/33.app-codepipeline.cf
+
+
+
+
+# Prerequisites
+
+By the time you come here, you should have [[provisioned an environment|Provisioning an Environment]] and [[provisioned a project|Provisioning a Project]] to run in that environment. You will also have created an ECR repository for storing the project's Docker images.
+
+Before you can begin, you will need your project to contain a Dockerfile that builds a valid Docker Image. If you don't have that already, have the development team look at [[Preparing a Project for Deployment]]. It will be needed before you start here...
+
+
+
+
+# What we'll be creating
+
+In this section we create a build pipeline that will:  
+- be triggered by changes to your source repository  
+- will build a Docker image using your Dockerfile instructions  
+- save the Docker image in the project's ECR repository  
+- (optional) Notify Juice that a new version is available (not yet)  
+- (optional) Deploy the Docker image in the provisioned environment / project.  
+
+![docker-promoting-50](https://user-images.githubusercontent.com/848697/79914553-173bb980-8458-11ea-840e-55607a00b808.png)
+
+
+
+# Provisioning
+
+This is a simple process using a Cloudformation template. Go to your [Cloudformation](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks) stacks page. Select `Create stack -> with new resources (standard)`. Copy in the URL of the template below and press _Next_ then enter the fields as discussed below.
+
+The values for environment `EEEEEE`, prefix `PPP`, and application `AAAAAA` _must_ be the same as when the environment and project were created. After filling in the fields as described below, skip through the remaining pages. No additional input is required unless specifically mentioned.
+
+
+
+
+### Template
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/33.app-codepipeline.cf`
+
+### Fields
+
+|Field|Description|
+|-----|-----------|
+| Stack Name | EEEEE-AAAAAA-codepipeline  (e.g. 'dev-acme-codepipeline') |
+| Application Name | AAAAA (e.g. acme) |
+| Environment Name | EEEEEE|
+| Docker image repository | (e.g. tooltwist-acme) |
+| Github user | (e.g. tooltwist) |
+| Github repo | (e.g. acme) |
+| Github branch | (e.g. master) |
+| Github token | (e.g. 2cxxxxxxxxxxxxxxxxxxxx74bf85) |
+| Healthcheck path | (e.g. /api/healthcheck) |
+| Prefix | PPP- (e.g. 'v1-')|
+
+
+Select _I acknowledge that AWS CloudFormation might create IAM resources_ on the final page and press _Create Stack_.
+
+
+
+
+### What this creates
+
+2x Roles (for CodeBuild, and CodePipeline)  
+1x S3 bucket (for pipeline artifacts)  
+1x CodeBuild project  
+1x CodePipeline pipeline  
+
+
+
+
+
+# What next?
+Your build pipeline will now run, and you can watch it's progress at your [AWS CodePipeline Console](https://ap-southeast-1.console.aws.amazon.com/codesuite/codepipeline/pipelines?region=ap-southeast-1).
+
+## Common Problems
+
+#### Source step fails
+
+It's common to get the source repository details wrong when provisioning the pipeline, but it is easily fixed.  
+1. Click on _Edit_ to edit the pipeline.  
+1. Click on _Edit_ to edit the Source step.  
+1. Click on the pencil to edit the source step details.  
+1. On the _Edit Action_ dialog press _Connect to Github_ and log in if required.  
+1. Wait for the repository field to get loaded, and then select the repository and branch for the project.  
+1. Press _Done_ and _Save_ and accept the changes.  
+1. Back on the CodePipeline page press the _Release Change_ button to try building again.  
+
+#### Build step fails
+
+This indicates a problem building the Docker image using the project's Dockerfile. If you press on _Details_ and then the _Link to execution details_, you will see the logfile output of the build. Take note of where the build goes wrong - you may need the development team to [[check the Dockerfile|Preparing a Project for Deployment]].
+
+#### Deploy step fails
+
+The deploy step works by creating a new task definition for the ECS service, that refers to the Docker image just added to ECR. ECS will then start a task for the service using that new definition, wait for it to pass it's health check, then start routing traffic to it and then shut down the previous version of the task.
+
+If the health check repeatedly fails then ECS tries to restart the Docker container (as a new task), and if multiple restarts fail, then the deploy step fails.
+
+To find the problem, go to your [AWS ECS Console](https://ap-southeast-1.console.aws.amazon.com/ecs/home?region=ap-southeast-1#/clusters) and find the corresponding cluster and service.
+1. Go to the service details, click on the _target group_ link, and confirm the health checks are failing.  
+1. If you go to the service's tasks tab and click on _stopped_, you may see multiple restart attempts.
+1. Select the latest stopped task and it will take you to the task details page. Under _Containers_ expand the details for your task, and if you scroll down to _Log Configuration_ you will find a link to see the log file for the task.
+
+If the Docker image works fine on a developer machine, the most common problem here will be due to an incorrect configuration. Check your configuration in your [AWS Secrets Manager Console](https://ap-southeast-1.console.aws.amazon.com/secretsmanager/home?region=ap-southeast-1#).
