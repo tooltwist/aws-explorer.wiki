@@ -8,13 +8,9 @@
 Using aws-explorer:  
 
 - [[Provisioning an Environment]]
-
 - [[Provisioning a Project]]
-
 - [[Provisioning a Build Pipeline]]
-
 - [[Provisioning a Database]]  
-
 
 Using AWS CloudFormation:  
 - [[Manually provisioning an environment]]  
