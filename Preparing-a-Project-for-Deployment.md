@@ -122,5 +122,3 @@ DO NOT GIVE THEM A COPY OF THE CONFIGURATION FROM A DEVELOPMENT MACHINE OR OTHER
 Giving them an existing configuration as a basis for creating a new configuration is prone to error, as it often results in the new environment accidentally accessing the database or other configuration information from the earlier environment.
 
 A better solution is to use [Juice Configuration Manager](http://juiceconfig.com) to create a configuration template. Juice can also create a CLI script they can use to update Secrets Manager.
-
--oOo-
