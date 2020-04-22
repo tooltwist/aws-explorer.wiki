@@ -111,3 +111,16 @@ export default {
 ```
 
 This file can then be incorporated into the response of your healthcheck. This will allow developers and support people to immediately determine what version of your application is running, by pinging your healthcheck URL.
+
+
+## Deploying to ECS
+
+Remember, when your project is deployed to an environment, it will need a JSON configuration in it's Secrets Manager secret. In a production environment the development team will not have access to the required config information, so will need to pass instructions to the person responsible for setting up the production system.
+
+DO NOT GIVE THEM A COPY OF THE CONFIGURATION FROM A DEVELOPMENT MACHINE OR OTHER ENVIRONMENT
+
+Giving them an existing configuration as a basis for creating a new configuration is prone to error, as it often results in the new environment accidentally accessing the database or other configuration information from the earlier environment.
+
+A better solution is to use [Juice Configuration Manager](http://juiceconfig.com) to create a configuration template. Juice can also create a CLI script they can use to update Secrets Manager.
+
+-oOo-
