@@ -102,4 +102,19 @@ To find the problem, go to your [AWS ECS Console](https://ap-southeast-1.console
 1. If you go to the service's tasks tab and click on _stopped_, you may see multiple restart attempts.
 1. Select the latest stopped task and it will take you to the task details page. Under _Containers_ expand the details for your task, and if you scroll down to _Log Configuration_ you will find a link to see the log file for the task.
 
-If the Docker image works fine on a developer machine, the most common problem here will be due to an incorrect configuration. Check your configuration in your [AWS Secrets Manager Console](https://ap-southeast-1.console.aws.amazon.com/secretsmanager/home?region=ap-southeast-1#).
+    If the Docker image works fine on a developer machine, the most common problem here will be due to an incorrect configuration. Check your configuration in your [AWS Secrets Manager Console](https://ap-southeast-1.console.aws.amazon.com/secretsmanager/home?region=ap-southeast-1#).
+
+1. In difficult cases, you may need to access the ECS host to work out what is going wrong. Login to the server using the instructions at [[Accessing the remote environment]].
+
+ 
+1. Check that the container is running on the correct port, and that the port exposed by the Dockerfile matches the port in the service definition. The following, with an unmapped port (in this case 4000) suggests an incorrect service definition.
+
+    ![2020-04-23_08-02-29](https://user-images.githubusercontent.com/848697/80045109-129b0200-8539-11ea-9fd3-3b271fa31a8e.png)
+
+    In this case you can go back to the Cloudformation stack for the service, and run a Stack update to change the port.
+
+1. In the worst of worst cases you may need to login to your actual Docker image, where it is running in the environment. Login to the ECS host where the service is running, confirm it's there with `docker ps` and take note of the container id on the left. You can login to the container with `docker exec -it <imageId> /bin/bash`. If the container keep disappearing, you might need to increase the timeout on the target group's health check.
+
+
+
+
