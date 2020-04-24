@@ -26,3 +26,7 @@ Using AWS CloudFormation:
 ## Accessing Application environments and Databases
 - [[Accessing the remote environment]]  
 
+## Other Resources
+
+- [Deploying Docker images across AWS accounts](https://aws.amazon.com/premiumsupport/knowledge-center/secondary-account-access-ecr/)
+
