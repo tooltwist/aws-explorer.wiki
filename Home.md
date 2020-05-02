@@ -25,7 +25,7 @@ Using AWS CloudFormation:
 
 ## Accessing Application Instances and Databases
 - [[Accessing the remote environment]]  
-- [[Setting up AWS SSM]]  
+- [[Setting up and debugging AWS SSM]]  
 
 ## Other Resources
 
