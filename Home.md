@@ -23,8 +23,9 @@ Using AWS CloudFormation:
 
 - [[Preparing a Project for Deployment]]
 
-## Accessing Application environments and Databases
+## Accessing Application Instances and Databases
 - [[Accessing the remote environment]]  
+- [[Setting up AWS SSM]]  
 
 ## Other Resources
 
