@@ -45,3 +45,6 @@ AWS-StartSSHSession
 1.1 Specific
 1.1 Automatic, with proxy command
 
+
+Installing and configuring SSM Agent on EC2 instances for Linux
+https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-install-ssm-agent.html
