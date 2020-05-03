@@ -1,3 +1,47 @@
 This wiki page won't attempt to replace the AWS documentation, but will offer a few tips...
 
 
+https://github.com/tooltwist/aws-explorer/wiki/Setting-up-and-debugging-AWS-SSM
+
+
+## Permissions for Instance
+- Agent inside instance
+- Instance must have AmazonSSMManagedInstanceCore
+
+Testing
+1. test from [console](https://ap-southeast-1.console.aws.amazon.com/systems-manager/home?region=ap-southeast-1) first
+[Start a session](https://ap-southeast-1.console.aws.amazon.com/systems-manager/session-manager/start-session?region=ap-southeast-1)
+
+
+ZZZZZZZZ
+[Attaching an IAM role to an instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html#attach-iam-role)
+
+Updating agent
+[Useful guide and explanation](https://www.cmdsolutions.com.au/managing-your-instance-sessions/)
+sudo yum update amazon-ssm-agent
+
+
+
+
+## Permissions for User
+ssm:StartSession
+
+documents:
+SSM-SessionManagerRunShell
+AWS-StartSSHSession
+
+
+## Installation on user machine
+- AWS CLI
+- plugin
+- ~/.aws/credentials
+- Maybe .pem files?
+
+
+# Types of Access
+- Legacy via Jumpbox (double SSH tunnel)
+- Via SSM
+- Via SSH over SSM
+1.1 Specific
+1.1 Automatic, with proxy command
+
