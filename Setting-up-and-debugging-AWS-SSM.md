@@ -5,6 +5,7 @@ https://github.com/tooltwist/aws-explorer/wiki/Setting-up-and-debugging-AWS-SSM
 
 ## SSM on the server
 
+### The SSM Agent
 We usually use Amazon Optimized Images in our deployments, which already have **amazon-ssm-agent** installed.
 
 [Practice installing or updating SSM Agent on an instance](https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-agent.html)
