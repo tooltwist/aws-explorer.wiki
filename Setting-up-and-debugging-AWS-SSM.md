@@ -3,6 +3,13 @@ This wiki page won't attempt to replace the AWS documentation, but will offer a 
 
 https://github.com/tooltwist/aws-explorer/wiki/Setting-up-and-debugging-AWS-SSM
 
+## SSM on the server
+
+We usually use Amazon Optimized Images in our deployments, which already have **amazon-ssm-agent** installed.
+
+[Practice installing or updating SSM Agent on an instance](https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-agent.html)
+
+[Manually install SSM Agent on EC2 instances for Linux](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-manual-agent-install.html#agent-install-al2)
 
 ## Permissions for Instance
 - Agent inside instance
