@@ -21,7 +21,7 @@ Before you can begin, you need to have an environment, and you need to know it's
 
 In addition you will need your project built into a Docker Image. If you don't have that already, have the development team look at [[Preparing a Project for Deployment]]. There will be a step below where they load their initial Docker image into the ECR repository. More about that later...
 
-One last thing... do you know that [[aws-explorer|Provisioning using aws-explorer]] can make provisioning easier, right?
+One last thing... you do know that [[aws-explorer|Provisioning using aws-explorer]] can make provisioning easier, right?
 
 # Provisioning
 
@@ -44,8 +44,8 @@ If you already have an ECR repository for the project, go to step 2 now.
 
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/21.project-ecr-image-repo.cf`
-
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/21.project-ecr-image-repo.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-05-05/21.project-ecr-image-repo.cf`  
 ### Fields
 
 |Field|Description|
