@@ -63,8 +63,8 @@ In the future we will use a build pipeline to create the Docker images for this 
 # Step Two - Create the Load balancer
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/31.app-loadbalancer.cf`
-
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/31.app-loadbalancer.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-05-05/31.app-loadbalancer.cf`  
 ### Fields
 
 |Field|Description|
@@ -93,7 +93,8 @@ In the future we will use a build pipeline to create the Docker images for this 
 # Step Three - Provision the ECS Service
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/32.app-ecs-service.cf`
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/32.app-ecs-service.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-05-05/32.app-ecs-service.cf`  
 
 ### Fields
 
