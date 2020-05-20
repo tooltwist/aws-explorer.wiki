@@ -31,7 +31,8 @@ The values for environment `EEEEEE`, prefix `PPP`, and application `AAAAAA` _mus
 
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/33.app-codepipeline.cf`
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/33.app-codepipeline.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-05-05/41.app-codepipeline.cf`  
 
 ### Fields
 
