@@ -59,6 +59,17 @@ Installing and configuring SSM Agent on EC2 instances for Linux
 https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-install-ssm-agent.html
 https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-ssh
 
+
+# Debugging
+Set this up one step at a time.
+
+1. Get the access from the console working. 
+2. Get the straight SSM session login working. You can use aws-explorer to do this.
+3. Get SSH over SSM working.
+
+There have been problems getting SSH over SSM to accept connections - it seems the `aws ec2-instance-connect send-ssh-public-key ...` command is not working with our standard setup for some servers. If this happens, login with the SSM session (2) then `sudo su - ec2-user` and install you .pub credentials file in the .ssh directory with the correct permissions.
+
+
 # SSM Agent Version
 
 You need version 2.3.672.0 or higher of SSM Agent for SSH-over-SSM to work.
