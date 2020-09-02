@@ -1,7 +1,5 @@
-This wiki page won't attempt to replace the AWS documentation, but will offer a few tips...
+This wiki page won't attempt to replace the [AWS documentation](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started.html), but will offer a few tips...
 
-
-https://github.com/tooltwist/aws-explorer/wiki/Setting-up-and-debugging-AWS-SSM
 
 ## SSM on the server
 
