@@ -47,21 +47,23 @@ AWS-StartSSHSession
 
 
 # Types of Access
-- Legacy via Jumpbox (double SSH tunnel)
-- Via SSM
-- Via SSH over SSM
-1.1 Specific
-1.1 Automatic, with proxy command
+
+- Legacy via Jumpbox (double SSH tunnel)  
+- Via SSM  
+- Via SSH over SSM  
+      1.1 Specific  
+      1.1 Automatic, with proxy command  
 
 
 Installing and configuring SSM Agent on EC2 instances for Linux
 https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-install-ssm-agent.html
+https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-ssh
 
 # SSM Agent Version
 
-You need version or higher for SSH-over-SSM to work.
+You need version 2.3.672.0 or higher of SSM Agent for SSH-over-SSM to work.
 
-- Recently created EC2 instances will have SSM Agent installed. For old instances, see [here](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-manual-agent-install.html).
+- Recently created EC2 instances will have SSM Agent installed. For older EC2 instances you can [install SSM Agent manually](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-manual-agent-install.html).
 
 - Determine the current agent version use the managed instance [dashboard](https://ap-southeast-1.console.aws.amazon.com/systems-manager/managed-instances?ap-southeast-1&region=ap-southeast-1).
 
