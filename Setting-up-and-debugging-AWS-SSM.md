@@ -65,7 +65,7 @@ You need version 2.3.672.0 or higher of SSM Agent for SSH-over-SSM to work.
 
 - Recently created EC2 instances will have SSM Agent installed. For older EC2 instances you can [install SSM Agent manually](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-manual-agent-install.html).
 
-- Determine the current agent version use the managed instance [dashboard](https://ap-southeast-1.console.aws.amazon.com/systems-manager/managed-instances?ap-southeast-1&region=ap-southeast-1).
+- Determine the current agent version use the managed instance [dashboard](https://ap-southeast-1.console.aws.amazon.com/systems-manager/managed-instances?ap-southeast-1&region=ap-southeast-1), or run `yum info amazon-ssm-agent` within the EC2 instance.
 
 - To update the SSM Agent manually, see [here](https://docs.aws.amazon.com/systems-manager/latest/userguide/rc-console.html#rc-console-agentexample). Alternatively, you can use the CLI (replace the instance IDs, region, etc)...
 
