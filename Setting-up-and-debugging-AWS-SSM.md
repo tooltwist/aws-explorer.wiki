@@ -73,3 +73,12 @@ You need version 2.3.672.0 or higher of SSM Agent for SSH-over-SSM to work.
 
 - Once you have this working, it is best to enable [automatic update every two weeks](https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-automatic-updates.html).
 
+
+# References
+
+https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-ssh  
+
+https://nullsweep.com/a-better-way-to-ssh-in-aws/  
+
+[Sending the SSH Key to the EC2 instance](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2-instance-connect/send-ssh-public-key.html)  
+
