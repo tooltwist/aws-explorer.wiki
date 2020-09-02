@@ -56,3 +56,18 @@ AWS-StartSSHSession
 
 Installing and configuring SSM Agent on EC2 instances for Linux
 https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-install-ssm-agent.html
+
+# SSM Agent Version
+
+You need version or higher for SSH-over-SSM to work.
+
+- Recently created EC2 instances will have SSM Agent installed. For old instances, see [here](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-manual-agent-install.html).
+
+- Determine the current agent version use the managed instance [dashboard](https://ap-southeast-1.console.aws.amazon.com/systems-manager/managed-instances?ap-southeast-1&region=ap-southeast-1).
+
+- To update the SSM Agent manually, see [here](https://docs.aws.amazon.com/systems-manager/latest/userguide/rc-console.html#rc-console-agentexample). Alternatively, you can use the CLI (replace the instance IDs, region, etc)...
+
+      aws ssm send-command --document-name "AWS-UpdateSSMAgent" --document-version "1" --targets '[{"Key":"InstanceIds","Values":["i-01f228cf79ad1edf9"]}]' --parameters '{"version":[""],"allowDowngrade":["false"]}' --timeout-seconds 600 --max-concurrency "50" --max-errors "0" --region ap-southeast-1
+
+- Once you have this working, it is best to enable [automatic update every two weeks](https://docs.aws.amazon.com/systems-manager/latest/userguide/ssm-agent-automatic-updates.html).
+
