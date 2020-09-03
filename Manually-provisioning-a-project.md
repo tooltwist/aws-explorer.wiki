@@ -46,6 +46,7 @@ If you already have an ECR repository for the project, go to step 2 now.
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/21.project-ecr-image-repo.cf`  
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-05-05/21.project-ecr-image-repo.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/21.project-ecr-image-repo.cf`  
 ### Fields
 
 |Field|Description|
@@ -65,6 +66,7 @@ In the future we will use a build pipeline to create the Docker images for this 
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/31.app-loadbalancer.cf`  
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-05-05/31.app-loadbalancer.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/31.app-loadbalancer.cf`  
 ### Fields
 
 |Field|Description|
@@ -95,6 +97,7 @@ In the future we will use a build pipeline to create the Docker images for this 
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/32.app-ecs-service.cf`  
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-05-05/32.app-ecs-service.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/32.app-ecs-service.cf`  
 
 ### Fields
 
