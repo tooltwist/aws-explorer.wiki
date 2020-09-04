@@ -17,6 +17,7 @@ Using AWS CloudFormation:
 - [[Manually provisioning a project]]  
 - [[Give a project a configuration]]  
 - [[Manually provisioning a build pipeline]]  
+- [[Manually adding a piggyback service and route]]  
 
 
 ### Instructions for Application developers:
