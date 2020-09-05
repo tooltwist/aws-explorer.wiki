@@ -84,7 +84,7 @@ In the future we will use a build pipeline to create the Docker images for this 
 1x Secrets Manager secret  
 1x Application Load Balancer (ALB)  
 1x Load Balancer Listener  
-1x Listener Rul  
+1x Listener Rule  
 1x Target Group  
 
 
