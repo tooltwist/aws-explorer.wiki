@@ -5,19 +5,11 @@ By the time you come here, you should have provisioned an application and have i
 
 In this step we piggyback a new ECR service onto an existing application, it's load balancer, Secrets Manager, etc.  The application endpoint remains the same, but request URLs with a specified prefix will be routed to this new service.
 
+![ecs-piggyback](https://user-images.githubusercontent.com/848697/92301349-c60b0d00-ef95-11ea-88d8-17887bb8006b.png)
 
 
 
-# What we'll be creating
-
-In this section we create:  
-- target group
-- extra routing rule for the load balancer
-- ECS service
-
-
-
-# Step 1
+# Provisioning
 
 This is a simple process using a Cloudformation template. Go to your [Cloudformation](https://ap-southeast-1.console.aws.amazon.com/cloudformation/home?region=ap-southeast-1#/stacks) stacks page. Select `Create stack -> with new resources (standard)`. Copy in the URL of the template below and press _Next_ then enter the fields as discussed below.
 
