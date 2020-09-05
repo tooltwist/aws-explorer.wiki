@@ -47,10 +47,10 @@ Select _I acknowledge that AWS CloudFormation might create IAM resources_ on the
 
 ### What this creates
 
-1x Target Group
-1x Rule from existing listener to new Target Group
-1x Service
-1x Task Definition
+1x Target Group  
+1x Rule from existing listener to new Target Group  
+1x Service  
+1x Task Definition  
 
 
 
