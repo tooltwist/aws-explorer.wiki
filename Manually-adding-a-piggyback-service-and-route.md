@@ -19,7 +19,9 @@ The values for environment `EEEEEE`, prefix `PPP`, and application `AAAAAA` _mus
 
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/91.extra-loadbalancer.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/91.extra.cf`  
+
+To use this template, you must have created your application using the 2020-09-02 or later templates.
 
 ### Fields
 
