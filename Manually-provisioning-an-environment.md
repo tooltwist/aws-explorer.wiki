@@ -68,7 +68,6 @@ Bastion Boxes (Jumpboxes) are now optional, since AWS started allowing access to
 
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/12.env-jumpboxes.cf`  
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/12.env-jumpboxes.cf`  
 
 ### Fields
 
@@ -91,7 +90,7 @@ Note: this step creates AWS instances and requires a keypair for the prefix and 
 
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/13.env-ecs-cluster.cf`  
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/13.env-ecs-cluster.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/12.env-ecs-cluster.cf`  
 
 ### Fields
 
