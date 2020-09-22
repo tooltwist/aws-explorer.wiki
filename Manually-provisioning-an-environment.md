@@ -31,7 +31,8 @@ In the descriptions below the environment `EEEEEE` and prefix `PPP` _must_ be th
 # Step One - Provision the Network
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/11.env-network.cf`
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/11.env-network.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/11.env-network.cf`  
 
 ### Fields
 
@@ -66,7 +67,8 @@ In the descriptions below the environment `EEEEEE` and prefix `PPP` _must_ be th
 Bastion Boxes (Jumpboxes) are now optional, since AWS started allowing access to instances via SSM (see [here](https://www.youtube.com/watch?v=dhPtThh-ShI) and [here](https://www.youtube.com/watch?v=-ASMtZBrx-k) for an overview).
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/12.env-jumpboxes.cf`
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/12.env-jumpboxes.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/12.env-jumpboxes.cf`  
 
 ### Fields
 
@@ -88,7 +90,8 @@ This step can be started before step2 finishes.
 Note: this step creates AWS instances and requires a keypair for the prefix and environment name to access those instances. If you don't have a keypair already, take a few minutes to [[Create a Keypair]].
 
 ### Template
-`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/13.env-ecs-cluster.cf`
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/13.env-ecs-cluster.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/13.env-ecs-cluster.cf`  
 
 ### Fields
 
