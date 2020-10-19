@@ -8,6 +8,9 @@ In this step we piggyback a new ECR service onto an existing application, it's l
 ![ecs-piggyback](https://user-images.githubusercontent.com/848697/92301349-c60b0d00-ef95-11ea-88d8-17887bb8006b.png)
 
 
+# Initial Steps
+If you have not previously done so, create an ECR repository to contain the Docker images for the piggyback application. You can do this using the step shown [here](https://github.com/tooltwist/aws-explorer/wiki/Manually-provisioning-a-project#step-one---create-an-ecr-repository-first-time-only), but do not proceed on to create the load balancer.
+
 
 # Provisioning
 
