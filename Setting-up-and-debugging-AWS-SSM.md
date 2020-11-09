@@ -55,8 +55,9 @@ AWS-StartSSHSession
       1.1 Automatic, with proxy command  
 
 
-Installing and configuring SSM Agent on EC2 instances for Linux
-https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-install-ssm-agent.html
+Installing and configuring SSM Agent on EC2 instances for Linux  
+_To start a Session Manager SSH session, version 2.3.672.0 or later of SSM Agent must be installed on the managed instance._  
+https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-install-ssm-agent.html  
 https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-ssh
 
 
