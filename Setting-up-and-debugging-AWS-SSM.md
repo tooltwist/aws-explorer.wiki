@@ -16,6 +16,13 @@ Moving parts:
 5. SSH will require .pem files, etc.
 
 
+## Quick Diagnosing Problems
+
+- `yum info amazon-ssm-agent` from within an EC2 instance.
+
+- From the EC2 Instances screen, press _Connect_ at the top, then session manager. It provides useful error messages.
+
+
 
 
 
