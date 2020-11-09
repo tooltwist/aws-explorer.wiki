@@ -3,6 +3,25 @@ This wiki page won't attempt to replace the [AWS documentation](https://docs.aws
 
 ## SSM on the server
 
+Moving parts:
+
+1. To start a Session Manager SSH session, version 2.3.672.0 or later of SSM Agent must be installed on the managed instance.
+
+2. The user needs permissions.
+
+3. Initially we can run a shell on an instance using SSM.
+
+4. We can then start SSH over SSM.
+
+5. SSH will require .pem files, etc.
+
+
+
+
+
+
+
+
 ### Connect through the console
 
 ### The SSM Agent
@@ -56,7 +75,6 @@ AWS-StartSSHSession
 
 
 Installing and configuring SSM Agent on EC2 instances for Linux  
-_To start a Session Manager SSH session, version 2.3.672.0 or later of SSM Agent must be installed on the managed instance._  
 https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-install-ssm-agent.html  
 https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-ssh
 
