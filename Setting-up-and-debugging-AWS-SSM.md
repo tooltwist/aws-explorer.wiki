@@ -18,7 +18,7 @@ Moving parts:
 
 ## Quick Diagnosing Problems
 
-- `yum info amazon-ssm-agent` from within an EC2 instance.
+- `yum info amazon-ssm-agent` from within an EC2 instance. It should say _Installed Packages_, not _Available Packages_.
 
 - From the EC2 Instances screen, press _Connect_ at the top, then session manager. It provides useful error messages.
 
