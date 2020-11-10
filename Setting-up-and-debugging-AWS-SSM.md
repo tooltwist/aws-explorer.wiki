@@ -18,12 +18,11 @@ Moving parts:
 
 ## Quick Diagnosing Problems
 
-- On the server:
-      `yum info amazon-ssm-agent` (It should say _Installed Packages_, not _Available Packages_)
-      ps -ef | grep amazon-ssm-agent  
-      sudo systemctl enable amazon-ssm-agent  
-      sudo systemctl start amazon-ssm-agent  
-      sudo systemctl status amazon-ssm-agent  
+- On the server:  
+        `yum info amazon-ssm-agent` (It should say _Installed Packages_, not _Available Packages_)  
+        `ps -ef | grep amazon-ssm-agent`  
+        `sudo status amazon-ssm-agent`  
+        `sudo start amazon-ssm-agent`  
 
 - From the EC2 Instances screen, press _Connect_ at the top, then session manager. It provides useful error messages.
 
