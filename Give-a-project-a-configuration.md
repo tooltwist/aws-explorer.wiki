@@ -3,21 +3,40 @@ In the step where you deployed a project to an environment, an AWS Secrets Manag
 
 The project will have the JUICE_CONFIG environment variable referencing this Secret, and if the developers have completed the [[Preparing a Project for Deployment]] steps, the project should be able to access that secret.
 
-In some cases the service may have a permissions problem accessing the secret. In this case the log file will indicate the ***assumed role***, and the ***action*** and ***resource*** the role needs to grant. If you go into your [IAM Role Console page](https://console.aws.amazon.com/iam/home?#/roles) and search for PPP-AAAAAA-ECSRole (prefix-application-ECSTaskExecutionRole) you will see the role that needs to be updated. You can add this with an inline policy.
+In some cases the service and also its startup may have a permissions problem accessing the secret. In this case the log file will indicate the ***assumed role***, and the ***action*** and ***resource*** the role needs to grant. If you go into your [IAM Role Console page](https://console.aws.amazon.com/iam/home?#/roles) and search for the environment name you will see the roles for the service, including the roles that need to be updated.
 
-For example, for role `j-tt21j1-ECSRole` adding inline policy `tt21j1-loginservice_secret-access`:
+You can add this with an inline policy. For example, role `j-xyz-ECSRole` adding this inline policy:
 
-    {  
-        "Version": "2012-10-17",  
-        "Statement": [  
-            {  
-                "Sid": "VisualEditor0",  
-                "Effect": "Allow",  
-                "Action": "secretsmanager:GetSecretValue",  
-                "Resource": "arn:aws:secretsmanager:ap-southeast-1:278087993445:secret:j-tt21j1-loginservice"  
-            }  
-        ]  
-    }  
+    {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Action": "secretsmanager:GetSecretValue",
+                "Resource": "arn:aws:secretsmanager:ap-southeast-1:278087993445:secret:j-tt21j1-loginservice-XSgLlj",
+                "Effect": "Allow"
+            },
+            {
+                "Sid": "VisualEditor0",
+                "Effect": "Allow",
+                "Action": "ssm:GetParameters",
+                "Resource": "arn:aws:ssm:ap-southeast-1:278087993445:parameter/j-tt21j1-loginservice"
+            }
+        ]
+    }
+
+The ECSRole for the environment might need the ability to access secrets (e.g. j-xyz-ECSRole):
+
+    {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "VisualEditor0",
+                "Effect": "Allow",
+                "Action": "secretsmanager:GetSecretValue",
+                "Resource": "*"
+            }
+        ]
+    }
 
 For security reasons we do not enable this access in our Cloudformation scripts. We need you to explicitly enable access to Secrets Manager secrets.
 
