@@ -7,17 +7,17 @@ In some cases the service may have a permissions problem accessing the secret. I
 
 For example, for role `j-tt21j1-ECSRole` adding inline policy `tt21j1-loginservice_secret-access`:
 
-> {  
->     "Version": "2012-10-17",  
->     "Statement": [  
->         {  
->             "Sid": "VisualEditor0",  
->             "Effect": "Allow",  
->             "Action": "secretsmanager:GetSecretValue",  
->             "Resource": "arn:aws:secretsmanager:ap-southeast-1:278087993445:secret:j-tt21j1-loginservice"  
->         }  
->     ]  
-> }  
+    {  
+        "Version": "2012-10-17",  
+        "Statement": [  
+            {  
+                "Sid": "VisualEditor0",  
+                "Effect": "Allow",  
+                "Action": "secretsmanager:GetSecretValue",  
+                "Resource": "arn:aws:secretsmanager:ap-southeast-1:278087993445:secret:j-tt21j1-loginservice"  
+            }  
+        ]  
+    }  
 
 For security reasons we do not enable this access in our Cloudformation scripts. We need you to explicitly enable access to Secrets Manager secrets.
 
