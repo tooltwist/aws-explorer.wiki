@@ -3,7 +3,7 @@ In the step where you deployed a project to an environment, an AWS Secrets Manag
 
 The project will have the JUICE_CONFIG environment variable referencing this Secret, and if the developers have completed the [[Preparing a Project for Deployment]] steps, the project should be able to access that secret.
 
-In some cases the service may have a permissions problem accessing the secret. In this case the log file will indicate the **assumed role**, and resource that need to be changed. If you go into your [IAM Role Console page](https://console.aws.amazon.com/iam/home?#/roles) and search for PPP-AAAAAA-ECSRole (prefix-application-ECSTaskExecutionRole) you will see the role that needs to be updated.
+In some cases the service may have a permissions problem accessing the secret. In this case the log file will indicate the ***assumed role***, and the ***action*** and ***resource*** the role needs to grant. If you go into your [IAM Role Console page](https://console.aws.amazon.com/iam/home?#/roles) and search for PPP-AAAAAA-ECSRole (prefix-application-ECSTaskExecutionRole) you will see the role that needs to be updated.
 
 For security reasons we do not enable this access in our Cloudformation scripts. We need you to explicitly enable access to Secrets Manager secrets.
 
