@@ -31,6 +31,8 @@ In the descriptions below the environment `EEEEEE` and prefix `PPP` _must_ be th
 # Step One - Provision the Network
 
 ### Template
+(templates at https://s3.console.aws.amazon.com/s3/buckets/tooltwist.aws-explorer.templates.2020-10-11)  
+
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-04-01/11.env-network.cf`  
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/11.env-network.cf`  
 
@@ -91,6 +93,7 @@ Note: this step creates AWS instances and requires a keypair for the prefix and 
 ### Template
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/13.env-ecs-cluster.cf`  
 `https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2020-09-02/12.env-ecs-cluster.cf`  
+`https://s3-ap-southeast-1.amazonaws.com/tooltwist.aws-explorer.templates.2021-10-11/12.env-ecs-cluster.cf`  
 
 ### Fields
 
