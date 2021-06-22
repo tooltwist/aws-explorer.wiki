@@ -44,7 +44,8 @@ To use this template, you must have created your application using the 2020-09-0
 | Rule Number | Next in sequence for Load Balancer rules (default = 1) |
 | Path | Which URLs get sent to this service (e.g. /api2) |
 | Healthcheck path | (e.g. /api2/healthcheck) |
-| Name | Environment name (e.g. IS_API2_SERVER) |
+| Name | Environment name (e.g. IS_API2_SERVER) - ***Do NOT define JUICE_CONFIG here*** |
+
 
 
 Select _I acknowledge that AWS CloudFormation might create IAM resources_ on the final page and press _Create Stack_.
