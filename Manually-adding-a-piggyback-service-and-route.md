@@ -3,7 +3,7 @@
 
 By the time you come here, you should have provisioned an application and have it running correctly.
 
-In this step we piggyback a new ECR service onto an existing application, it's load balancer, Secrets Manager, etc.  The application endpoint remains the same, but request URLs with a specified prefix will be routed to this new service.
+In this step we piggyback a new ECR service onto an existing application, it's load balancer, etc.  The application endpoint remains the same, but request URLs with a specified prefix will be routed to this new service.
 
 ![ecs-piggyback](https://user-images.githubusercontent.com/848697/92301349-c60b0d00-ef95-11ea-88d8-17887bb8006b.png)
 
